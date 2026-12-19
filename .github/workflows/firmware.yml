@@ -6,13 +6,13 @@ jobs:
   compile:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - uses: arduino/setup-arduino-cli@v2
       - name: Install ESP32 platform and peripherals
         run: |
           URL=https://espressif.github.io/arduino-esp32/package_esp32_index.json
           arduino-cli core update-index --additional-urls "$URL"
           arduino-cli core install esp32:esp32@3.3.12 --additional-urls "$URL"
-          arduino-cli lib install ESP32Servo "Adafruit VL53L0X" "DHT sensor library" "Adafruit Unified Sensor" "Adafruit BusIO"
+          arduino-cli lib install ESP32Servo "Adafruit_VL53L0X@1.2.5" "DHT sensor library" "Adafruit Unified Sensor" "Adafruit BusIO"
       - run: arduino-cli compile --fqbn esp32:esp32:esp32 firmware/RoverBrain
       - run: arduino-cli compile --fqbn esp32:esp32:esp32cam firmware/CamDashboard
