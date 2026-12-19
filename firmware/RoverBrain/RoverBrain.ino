@@ -27,8 +27,7 @@
     Rover GPIO17 (TX2)  ->  CAM GPIO13 (RX)
     GND <-> GND (mandatory)      3.3 V logic on both boards, 115200 baud 8N1
     (GPIO16/17 are not used by any rover device in the final GPIO map.)
-    If the CAM stops talking for > 2 s the rover stops and EMERGENCY STOP
-    latches. Press REARM on the dashboard to drive again.
+    After link loss the rover stops in MANUAL. Valid frames restore the link.
 
   WIRING / POWER NOTES
     * Remove the ENA and ENB jumpers on the L298N (ESP32 PWM drives them).
@@ -52,8 +51,7 @@
     * DHT11: + -> 3V3, - -> GND, OUT -> GPIO4.
 
   SOFTWARE SAFETY DESIGN
-    * Boot state: MANUAL mode, motors stopped, EMERGENCY STOP latched.
-      The rover never drives after boot until you press REARM.
+    * Boot state: MANUAL and stopped. BOOT_ESTOP_LATCHED is false.
     * Priority: 1 Emergency stop, 2 Front safety, 3 Rear safety,
                 4 Mode command, 5 Normal movement.
     * Front data is only trusted while the servo is centred, settled and the
@@ -95,7 +93,7 @@ const uint8_t PIN_UART_TX = 17;   // Serial2 TX  -> CAM GPIO13 (RX)
 // ============================== CONFIGURATION =============================
 // UART link to the ESP32-CAM
 const uint32_t LINK_BAUD = 115200;             // must match CamDashboard.ino
-const unsigned long LINK_TIMEOUT_MS = 2000;    // CAM silent this long => stop + latch E-STOP
+const unsigned long LINK_TIMEOUT_MS = 2000;    // CAM silent this long => stop in MANUAL
 const unsigned long TELEMETRY_INTERVAL_MS = 250;
 
 // Front / rear thresholds (cm)
@@ -818,7 +816,7 @@ static void uartService() {
     txPos += n; lastChunkMs = now;
   }
 
-  // Link watchdog: CAM silent => stop and latch EMERGENCY STOP
+  // Link watchdog: CAM silent => stop in MANUAL
   if (linkSeen && !linkLost && (now - lastRxMs) > LINK_TIMEOUT_MS) {
     linkLost = true;
     motorsStopNow();
