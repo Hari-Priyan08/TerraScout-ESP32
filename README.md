@@ -1,10 +1,10 @@
 <div align="center">
 
-# ESP32 Rover
+# TerraScout · ESP32 Inspection Rover
 
 **Four wheels · Two ESP32 boards · One UART link**
 
-[![Firmware](https://github.com/Hari-Priyan08/ESP32-Rover/actions/workflows/firmware.yml/badge.svg)](https://github.com/Hari-Priyan08/ESP32-Rover/actions/workflows/firmware.yml)
+[![Firmware](https://github.com/Hari-Priyan08/TerraScout-ESP32/actions/workflows/firmware.yml/badge.svg)](https://github.com/Hari-Priyan08/TerraScout-ESP32/actions/workflows/firmware.yml)
 ![UART](https://img.shields.io/badge/UART-115200%208N1-146858)
 ![Platform](https://img.shields.io/badge/Arduino_ESP32-3.3.12-124673)
 
@@ -83,8 +83,8 @@ Keep the rover in sight. The estimated path can drift, and the proximity sensors
 
 | Check | Result |
 |---|---|
-| [ESP32 DevKit build](https://github.com/Hari-Priyan08/ESP32-Rover/actions/runs/50470991549) | Passed · 341,591 bytes of flash |
-| [ESP32-CAM build](https://github.com/Hari-Priyan08/ESP32-Rover/actions/runs/50470991549) | Passed · 1,040,709 bytes of flash |
+| [ESP32 DevKit build](https://github.com/Hari-Priyan08/TerraScout-ESP32/actions/runs/50470991549) | Passed · 341,591 bytes of flash |
+| [ESP32-CAM build](https://github.com/Hari-Priyan08/TerraScout-ESP32/actions/runs/50470991549) | Passed · 1,040,709 bytes of flash |
 | [Offline checks](tests/test_protocol.py) | Four tests passed for framing, corruption, telemetry and pin declarations |
 | Hardware checks for this firmware version | Pending camera, link-loss and motion checks |
 
