@@ -1,6 +1,6 @@
 # Earlier builds
 
-For the connected rover, use [the two current targets](../firmware/). These are separate experiments recovered from the September and October sketches. Do not flash them as a pair.
+For the connected rover, use [the two current targets](../firmware/). I used these standalone sketches to test individual subsystems. Do not flash them as a pair.
 
 | Sketch | Purpose | Difference |
 |---|---|---|

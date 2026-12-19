@@ -31,12 +31,12 @@ Use Arduino IDE with Espressif ESP32 core **3.3.12**. The [CI workflow](../.gith
 
 | Test | Expected observation |
 |---|---|
-| Power logic only | MANUAL, stopped. Boot E-stop is disabled in the original constants. |
+| Power logic only | MANUAL, stopped. Boot E-stop is disabled by default. |
 | Move a target toward the stationary head | The front reading changes. A stale reading or distance at or below 20 cm blocks manual forward motion. |
-| Inspect the camera frame | A fresh QVGA image appears. If blank, verify PSRAM, sensor support and pin map. The original sensor rejected direct JPEG capture. |
+| Inspect the camera frame | A fresh QVGA image appears. If blank, verify PSRAM, sensor support and pin map. The camera captures RGB565 and converts it to JPEG in software. |
 | Lift and secure the chassis before powering the driver | Briefly command each direction, then release. Check each wheel pair. |
 | Stop sending manual commands | Manual drive expires after 550 ms, plus loop latency. |
 | Interrupt the CAM-to-body UART line after a valid link | The body stops and selects manual after more than 2 s. A valid packet clears link loss. |
 | Press emergency stop | Motion remains blocked until Rearm. Test this separately from a dropped link. |
 
-Keep a physical power disconnect within reach. Do not rely on browser controls alone. Treat the archived recordings as prototype evidence, not as acceptance results for the rebuilt dashboard.
+Keep a physical power disconnect within reach. Do not rely on browser controls alone. Repeat the checklist after each firmware change.

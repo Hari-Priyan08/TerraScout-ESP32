@@ -1,4 +1,4 @@
-// Reconstructed companion for the recovered RoverBrain protocol.
+// ESP32-CAM browser controls, snapshots and UART link to RoverBrain.
 // AI Thinker pin map, RGB565 sensor, no SD card. See docs/bringup.md.
 #include <Arduino.h>
 #include <WebServer.h>

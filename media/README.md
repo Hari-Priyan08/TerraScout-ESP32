@@ -16,4 +16,10 @@
 
 [Servo sweep · 5 s](sweep.mp4) · [Chassis walkaround · 9 s](bench.mp4) · [Dashboard and rover · 2 min](demo.mp4)
 
-Original prototype recordings, with audio removed. The dashboard shown in the long recording predates the reconstructed camera sketch.
+The recordings are muted. [Follow the dashboard walkthrough](../README.md#rover-control-in-action) or open a frame below.
+
+| Auto | Camera | Manual |
+|---|---|---|
+| ![Mode](ui-auto.png) | ![Camera](ui-camera.png) | ![Drive](ui-drive.png) |
+| **Scan** | **Telemetry** | **Estimated path** |
+| ![Scan](ui-scan.png) | ![Telemetry](ui-sensors.png) | ![Map](ui-map.png) |

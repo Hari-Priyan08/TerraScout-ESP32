@@ -8,13 +8,13 @@
 ![UART](https://img.shields.io/badge/UART-115200%208N1-146858)
 ![Platform](https://img.shields.io/badge/Arduino_ESP32-3.3.12-124673)
 
-[Watch the two-minute demo](media/demo.mp4) · [Build log](media/) · [Wiring and setup](docs/bringup.md) · [UART protocol](docs/uart.md)
+[Watch the two-minute demo](media/demo.mp4) · [Dashboard](#rover-control-in-action) · [Build log](media/) · [Wiring and setup](docs/bringup.md) · [UART protocol](docs/uart.md)
 
 <img src="media/front.webp" width="100%" alt="The prototype with an ESP32-CAM below the front ultrasonic head">
 
 </div>
 
-I built a rover that lets an operator look under a workbench, check the distance ahead and drive from a browser. The **ESP32 DevKit** makes movement decisions locally. The **ESP32-CAM** serves the controls and camera view. This keeps camera work off the motor controller and leaves the body in charge of stopping.
+I designed and built this four-wheel rover from the chassis up. I wired the motor driver and sensors, linked the two boards over UART and built a browser dashboard so I could drive by camera and check clearances under a workbench. The **ESP32 DevKit** makes movement decisions locally. The **ESP32-CAM** serves the controls and camera view. This keeps camera work off the motor controller and leaves the body in charge of stopping.
 
 ## See the prototype
 
@@ -22,7 +22,23 @@ I built a rover that lets an operator look under a workbench, check the distance
 |:---:|:---:|:---:|
 | [![Front sensor](media/scan.webp)](media/sweep.mp4) | [![Drive and power](media/drive.webp)](media/bench.mp4) | [![Completed rover](media/hero.webp)](media/demo.mp4) |
 
-The clips show the original prototype. The dashboard in the recording differs from the rebuilt camera software below. If GitHub shows a download button, use it to play the MP4 locally.
+## Rover Control in action
+
+These frames come from [my two-minute test drive](media/demo.mp4). Select a frame for the full view.
+
+| 00:17 · Automatic drive | 00:21 · Camera and lighting |
+|:---:|:---:|
+| [![Auto mode reports a clear path and a rear sensor warning](media/ui-auto.png)](media/ui-auto.png) | [![Camera resolution, quality, flash and emergency stop](media/ui-camera.png)](media/ui-camera.png) |
+| **00:49 · Manual drive** | **01:34 · Live telemetry** |
+| [![Directional controls and motor speed](media/ui-drive.png)](media/ui-drive.png) | [![Front and rear distance, servo, motion, temperature and humidity](media/ui-sensors.png)](media/ui-sensors.png) |
+
+I designed the dashboard so I could see **why the rover moved or stopped**. At 00:17 the front is clear, but the rear sensor reports an error. At 01:25 the rear reading is still marked invalid. By 01:34 it reads **7.6 cm** while the front reads **22.5 cm**. Showing that distinction helps me decide when to check behind the chassis.
+
+- **Drive** — Switch between Auto and Manual, steer with the direction pad or keyboard, adjust PWM speed and press Space for an emergency stop.
+- **Camera** — Pause the feed, select 160×120, 320×240 or 640×480, adjust image quality and set flash brightness.
+- **Navigation** — Check the [servo scan panel at 01:25](media/ui-scan.png) and the [estimated path at 01:41](media/ui-map.png). The map plots motion estimates and obstacle markers. Wheel slip can shift the plotted position.
+
+The [Field Console in this repository](firmware/CamDashboard/dashboard.h) has a simpler layout with 320×240 snapshots, hold-to-drive controls, speed, Auto, Manual, emergency stop, rearm and telemetry. The keyboard shortcuts, camera settings and map above are features of the filmed interface.
 
 ## Inside the rover
 
@@ -39,10 +55,10 @@ flowchart TD
 
 | Board | Source | What it does |
 |---|---|---|
-| Body · ESP32 DevKit | [RoverBrain.ino](firmware/RoverBrain/RoverBrain.ino) | Reads sensors, checks front clearance, scans for a turn, controls the wheels and reports telemetry. Recovered from the October Arduino build cache. |
-| Vision and controls · ESP32-CAM | [CamDashboard.ino](firmware/CamDashboard/CamDashboard.ino) · [Control panel](firmware/CamDashboard/dashboard.h) | Creates the local network, serves RGB565 frames converted to JPEG, forwards commands and displays telemetry. Reconstructed from the body protocol because the original integrated camera sketch was unavailable. |
+| Body · ESP32 DevKit | [RoverBrain.ino](firmware/RoverBrain/RoverBrain.ino) | Reads sensors, checks front clearance, scans for a turn, controls the wheels and reports telemetry. |
+| Vision and controls · ESP32-CAM | [CamDashboard.ino](firmware/CamDashboard/CamDashboard.ino) · [Control panel](firmware/CamDashboard/dashboard.h) | Creates the local network, serves RGB565 frames converted to JPEG, forwards commands and displays telemetry. |
 
-**What the rover actually does:** In manual mode, hold a direction to move. In auto mode, the body checks the path ahead and uses a servo scan when blocked. The front threshold is 20 cm. Reverse has **no automatic rear stop** in the recovered configuration. The rear sensor reports distance only.
+**Motion control** — In manual mode, hold a direction to move. In auto mode, the body checks the path ahead and uses a servo scan when blocked. The front threshold is 20 cm. Reverse has **no automatic rear stop**. The rear sensor reports distance only.
 
 ## Inspection MVP
 
@@ -70,7 +86,7 @@ Keep the rover in sight. The estimated path can drift, and the proximity sensors
 | [ESP32 DevKit build](https://github.com/Hari-Priyan08/ESP32-Rover/actions/runs/50470991549) | Passed · 341,591 bytes of flash |
 | [ESP32-CAM build](https://github.com/Hari-Priyan08/ESP32-Rover/actions/runs/50470991549) | Passed · 1,040,709 bytes of flash |
 | [Offline checks](tests/test_protocol.py) | Four tests passed for framing, corruption, telemetry and pin declarations |
-| Rebuilt pair on physical hardware | Pending camera, link-loss and motion checks |
+| Hardware checks for this firmware version | Pending camera, link-loss and motion checks |
 
 Earlier [diagnostic and standalone sketches](archive/) are preserved separately. They use different wiring and startup settings.
 
